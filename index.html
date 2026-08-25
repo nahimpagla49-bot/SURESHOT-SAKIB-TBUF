@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<title>『𝐒𝐔𝐑𝐄𝐒𝐇𝐎𝐓 𝐒𝐀𝐊𝐈𝐁 𝐓𝐁𝐔𝐅』</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet"/>
+
+<style>
+:root{
+  --cyan:#00f7c5;
+  --green:#0bffa5;
+  --red:#ff2e2e;
+  --glass:rgba(0,0,0,.25);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Orbitron',sans-serif;
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:#000;
+}
+
+iframe#bg-site{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  border:0;
+  z-index:1;
+}
+
+/* =========================
+   MAIN CARD
+========================= */
+
+.glass-card{
+  position:fixed;
+  z-index:10000;
+  background:var(--glass);
+  border:2px solid var(--cyan);
+  border-radius:20px;
+  box-shadow:
+    0 0 15px #00f7c555,
+    0 0 35px #00f7c522;
+  backdrop-filter:blur(2px);
+  -webkit-backdrop-filter:blur(2px);
+}
+
+/* =========================
+   LOGIN
+========================= */
+
+#login-ui{
+  width:280px;
+  padding:28px 20px;
+  text-align:center;
+  top:25%;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+#login-ui.positioned{
+  transform:none;
+}
+
+.card-title{
+  color:var(--cyan);
+  font-size:13px;
+  font-weight:900;
+  letter-spacing:1px;
+  text-shadow:0 0 12px var(--cyan);
+}
+
+input{
+  width:100%;
+  padding:13px;
+  margin:5px 0 14px;
+  border-radius:10px;
+  background:#000b;
+  color:#fff;
+  border:1.5px solid var(--cyan);
+  outline:none;
+  text-align:center;
+  font-size:11px;
+  letter-spacing:1px;
+}
+
+input:focus{
+  box-shadow:0 0 15px #00f7c588;
+}
+
+input::placeholder{
+  color:#ffffff55;
+}
+
+.btn-ui{
+  width:100%;
+  height:44px;
+  border:0;
+  border-radius:11px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  cursor:pointer;
+  font-weight:900;
+  font-size:11px;
+  transition:.15s;
+}
+
+.btn-ui:active{
+  transform:scale(.96);
+}
+
+.hide-btn{
+  background:linear-gradient(180deg,#00f7c5,#008168);
+  color:#00110d;
+}
+
+.tg-link-btn{
+  margin-top:10px;
+  background:#20252a;
+  color:#fff;
+}
+
+#err-msg{
+  min-height:14px;
+  margin:-5px 0 8px;
+  font-size:8px;
+  color:var(--red);
+  opacity:0;
+}
+
+#err-msg.show{
+  opacity:1;
+}
+
+/* =========================
+   VIP CARD
+========================= */
+
+#unified-card{
+  width:220px;
+  top:21%;
+  left:50%;
+  transform:translateX(-50%);
+  display:none;
+  flex-direction:column;
+  overflow:hidden;
+  border-radius:22px;
+  border:2px solid var(--cyan);
+  padding:0;
+}
+
+#unified-card.positioned{
+  transform:none;
+}
+
+/* =========================
+   FULL CLEAR VIDEO AREA
+========================= */
+
+.vip-video-area{
+  position:relative;
+  width:100%;
+  overflow:hidden;
+  border-radius:20px 20px 0 0;
+}
+
+/* VIDEO = 100% CLEAR */
+
+.vip-background-video{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:0;
+  opacity:1;
+  pointer-events:none;
+}
+
+/* NO BLACK OVERLAY */
+
+.vip-content{
+  position:relative;
+  z-index:2;
+  width:100%;
+}
+
+/* =========================
+   PROFILE
+========================= */
+
+.profile-area{
+  position:relative;
+  padding:12px 10px 9px;
+  text-align:center;
+  background:transparent !important;
+}
+
+.profile-img{
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid var(--cyan);
+  box-shadow:
+    0 0 12px var(--cyan),
+    0 0 28px #00f7c444;
+}
+
+.profile-name{
+  margin-top:6px;
+  color:#fff;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.7px;
+  text-shadow:
+    0 0 8px #000,
+    0 0 10px #fff5;
+}
+
+.profile-sub{
+  margin-top:3px;
+  color:var(--cyan);
+  font-size:7px;
+  letter-spacing:1.4px;
+  text-shadow:0 0 7px #000;
+}
+
+/* =========================
+   SOUND BUTTON
+========================= */
+
+.sound-btn{
+  position:absolute;
+  right:8px;
+  top:8px;
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  border:1px solid var(--cyan);
+  background:rgba(0,0,0,.35);
+  color:var(--cyan);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:13px;
+  cursor:pointer;
+  box-shadow:0 0 10px #00f7c533;
+  z-index:5;
+}
+
+.sound-btn.on{
+  color:#000;
+  background:var(--cyan);
+  box-shadow:
+    0 0 10px var(--cyan),
+    0 0 20px #00f7c555;
+}
+
+/* =========================
+   PERIOD
+========================= */
+
+.period-box{
+  margin:0 9px 8px;
+  padding:7px 5px;
+  text-align:center;
+  border-radius:10px;
+  background:transparent !important;
+  border:1px solid rgba(255,255,255,.25);
+  box-shadow:0 0 8px #0005;
+}
+
+.period-label{
+  display:block;
+  color:#fff;
+  font-size:7px;
+  margin-bottom:3px;
+  text-shadow:0 0 6px #000;
+}
+
+#period-val{
+  color:#fff;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:1px;
+  text-shadow:0 0 8px #000;
+}
+
+/* =========================
+   SIGNAL
+========================= */
+
+.signal-box{
+  position:relative;
+  margin:0 8px 8px;
+  min-height:124px;
+  border-radius:15px;
+  background:transparent !important;
+  border:1px solid #00f7c577;
+  box-shadow:
+    0 0 14px #00f7c533;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+
+.signal-content{
+  position:relative;
+  z-index:3;
+  width:100%;
+  text-align:center;
+}
+
+.signal-label{
+  color:#fff;
+  font-size:7px;
+  letter-spacing:2px;
+  margin-bottom:5px;
+  text-shadow:0 0 7px #000;
+}
+
+#signal-val{
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.big-val{
+  color:var(--green)!important;
+  text-shadow:
+    0 0 8px var(--green),
+    0 0 20px var(--green),
+    0 0 8px #000;
+}
+
+.small-val{
+  color:var(--red)!important;
+  text-shadow:
+    0 0 8px var(--red),
+    0 0 20px var(--red),
+    0 0 8px #000;
+}
+
+/* =========================
+   NUMBER BALLS
+========================= */
+
+.number-row{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin-top:8px;
+}
+
+.number-ball{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:14px;
+  font-weight:900;
+
+  background:transparent !important;
+
+  border:2px solid var(--cyan);
+
+  box-shadow:
+    0 0 10px #00f7c566,
+    inset 0 0 10px #00f7c522;
+
+  text-shadow:0 0 7px #000;
+}
+
+.number-ball.big{
+  border-color:var(--green);
+  box-shadow:
+    0 0 12px #0bffa577,
+    inset 0 0 12px #0bffa522;
+}
+
+.number-ball.small{
+  border-color:var(--red);
+  box-shadow:
+    0 0 12px #ff2e2e77,
+    inset 0 0 12px #ff2e2e22;
+}
+
+/* =========================
+   TIMER
+========================= */
+
+.timer-wrap{
+  margin-top:8px;
+  padding-bottom:10px;
+  display:flex;
+  justify-content:center;
+}
+
+.timer-circle{
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  border:2px solid var(--cyan);
+  background:transparent !important;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  box-shadow:
+    0 0 12px #00f7c555,
+    inset 0 0 10px #00f7c522;
+  text-shadow:0 0 6px #000;
+}
+
+.timer-small{
+  color:#fff;
+  font-size:6px;
+}
+
+#timer-val{
+  color:var(--cyan);
+  font-size:13px;
+  font-weight:900;
+  line-height:15px;
+  text-shadow:
+    0 0 8px var(--cyan),
+    0 0 6px #000;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer-btns{
+  position:relative;
+  z-index:5;
+  padding:8px;
+  display:flex;
+  gap:7px;
+  background:rgba(0,0,0,.85);
+}
+
+.exit-btn,
+.dash-hide{
+  height:34px;
+  font-size:9px;
+}
+
+.exit-btn{
+  background:linear-gradient(180deg,#ff4d4d,#a80000);
+  color:#fff;
+  flex:1;
+}
+
+.dash-hide{
+  background:linear-gradient(180deg,#00f7c5,#007b64);
+  color:#000;
+  flex:1;
+}
+
+/* =========================
+   FAB
+========================= */
+
+#fab-icon{
+  position:fixed;
+  width:62px;
+  height:62px;
+  border-radius:50%;
+  border:3px solid var(--cyan);
+  display:none;
+  cursor:pointer;
+  background:url('https://i.postimg.cc/VkwCpXQg/IMG-20260720-210254-501.jpg') center/cover;
+  z-index:10001;
+  top:40px;
+  left:40px;
+  animation:fabpulse 2s infinite;
+}
+
+@keyframes fabpulse{
+  0%,100%{
+    box-shadow:0 0 12px var(--cyan);
+  }
+  50%{
+    box-shadow:
+      0 0 28px var(--cyan),
+      0 0 45px #00f7c544;
+  }
+}
+
+/* =========================
+   RESULT OVERLAY
+========================= */
+
+#result-overlay{
+  position:fixed;
+  top:38%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  z-index:100000;
+  font-size:46px;
+  font-weight:900;
+  display:none;
+  pointer-events:none;
+  text-shadow:0 0 30px currentColor;
+  transition:opacity .3s;
+}
+</style>
+</head>
+
+<body>
+
+<iframe
+  id="bg-site"
+  src="https://10bdwin24.com/register?inviteCode=Q98XG9N&from=web;">
+</iframe>
+
+<div id="result-overlay"></div>
+
+<!-- LOGIN -->
+
+<div id="login-ui" class="glass-card">
+
+  <h2
+    class="card-title"
+    style="font-size:14px;margin-bottom:20px">
+    『𝐒𝐔𝐑𝐄𝐒𝐇𝐎𝐓 𝐒𝐀𝐊𝐈𝐁 𝐓𝐁𝐔𝐅』
+  </h2>
+
+  <input
+    type="password"
+    id="pass-field"
+    placeholder="ENTER ACCESS KEY"
+    onkeydown="if(event.key==='Enter')checkPassword()"
+  />
+
+  <div id="err-msg"></div>
+
+  <button
+    class="btn-ui hide-btn"
+    onclick="checkPassword()">
+    ACTIVATE HACK
+  </button>
+
+  <a
+    href="https://t.me/AURA_TRADER_99X"
+    target="_blank"
+    class="btn-ui tg-link-btn">
+    JOIN TELEGRAM
+  </a>
+
+</div>
+
+
+<!-- PREMIUM VIP CARD -->
+
+<div id="unified-card" class="glass-card">
+
+  <div class="vip-video-area">
+
+    <!-- CLEAR FULL PANEL VIDEO -->
+
+    <video
+      id="vip-video"
+      class="vip-background-video"
+      autoplay
+      loop
+      muted
+      playsinline
+      preload="auto">
+
+      <source
+        src="https://files.catbox.moe/0nxu5k.mp4"
+        type="video/mp4">
+
+    </video>
+
+
+    <!-- PROFILE -> TIMER ALL ABOVE SAME VIDEO -->
+
+    <div class="vip-content">
+
+      <!-- PROFILE -->
+
+      <div class="profile-area">
+
+        <img
+          class="profile-img"
+          src="https://i.ibb.co.com/V08gLqy6/file-00000000b7f881f4a1ebe39a1b94a325.png"
+          alt="Profile"
+        />
+
+        <div class="profile-name">
+          SURESHOT SAKIB TBUF
+        </div>
+
+        <div class="profile-sub">
+          VIP SIGNAL PANEL
+        </div>
+
+        <button
+          id="sound-btn"
+          class="sound-btn"
+          onclick="toggleSound()">
+          🔇
+        </button>
+
+      </div>
+
+
+      <!-- PERIOD -->
+
+      <div class="period-box">
+
+        <span class="period-label">
+          CURRENT PERIOD
+        </span>
+
+        <div id="period-val">
+          ------
+        </div>
+
+      </div>
+
+
+      <!-- SIGNAL -->
+
+      <div class="signal-box">
+
+        <div class="signal-content">
+
+          <div class="signal-label">
+            LIVE SIGNAL
+          </div>
+
+          <div id="signal-val">
+            WAIT
+          </div>
+
+
+          <!-- TWO NUMBER BALLS -->
+
+          <div class="number-row">
+
+            <div
+              id="ball-1"
+              class="number-ball">
+              ?
+            </div>
+
+            <div
+              id="ball-2"
+              class="number-ball">
+              ?
+            </div>
+
+          </div>
+
+
+          <!-- ROUND TIMER -->
+
+          <div class="timer-wrap">
+
+            <div class="timer-circle">
+
+              <span class="timer-small">
+                TIME
+              </span>
+
+              <span id="timer-val">
+                30s
+              </span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- BUTTONS -->
+
+  <div class="footer-btns">
+
+    <button
+      class="btn-ui exit-btn"
+      onclick="location.reload()">
+      EXIT
+    </button>
+
+    <button
+      class="btn-ui dash-hide"
+      onclick="hideCard()">
+      HIDE
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- FAB -->
+
+<div id="fab-icon"></div>
+
+
+<script>
+
+/* =====================================================
+   PASSWORD
+===================================================== */
+
+const currentPassword = 'SKBTUF8384Y';
+
+let loggedIn = false;
+
+
+/* =====================================================
+   ELEMENTS
+===================================================== */
+
+const elLogin =
+  document.getElementById('login-ui');
+
+const elCard =
+  document.getElementById('unified-card');
+
+const elFab =
+  document.getElementById('fab-icon');
+
+const elOverlay =
+  document.getElementById('result-overlay');
+
+const video =
+  document.getElementById('vip-video');
+
+const soundBtn =
+  document.getElementById('sound-btn');
+
+
+/* =====================================================
+   PASSWORD CHECK
+===================================================== */
+
+function checkPassword(){
+
+  const p =
+    document.getElementById('pass-field')
+    .value.trim();
+
+  const err =
+    document.getElementById('err-msg');
+
+  err.textContent = '';
+  err.classList.remove('show');
+
+
+  if(!p){
+
+    err.textContent =
+      'PLEASE ENTER KEY';
+
+    err.classList.add('show');
+
+    return;
+  }
+
+
+  if(p === currentPassword){
+
+    loggedIn = true;
+
+    elLogin.style.display =
+      'none';
+
+    elCard.style.display =
+      'flex';
+
+    startSignal();
+
+    video.play().catch(
+      function(){}
+    );
+
+  }else{
+
+    err.textContent =
+      'INVALID ACCESS KEY!';
+
+    err.classList.add('show');
+
+    document.getElementById(
+      'pass-field'
+    ).value = '';
+
+
+    setTimeout(function(){
+
+      err.classList.remove('show');
+      err.textContent = '';
+
+    },2500);
+
+  }
+
+}
+
+
+/* =====================================================
+   SOUND ON / OFF
+===================================================== */
+
+function toggleSound(){
+
+  if(video.muted){
+
+    video.muted = false;
+
+    soundBtn.textContent =
+      '🔊';
+
+    soundBtn.classList.add('on');
+
+    video.play().catch(
+      function(){}
+    );
+
+  }else{
+
+    video.muted = true;
+
+    soundBtn.textContent =
+      '🔇';
+
+    soundBtn.classList.remove('on');
+
+  }
+
+}
+
+
+/* =====================================================
+   15 RANDOM PATTERNS
+===================================================== */
+
+const PATTERNS = [
+
+  ['BIG','BIG','SMALL','BIG','SMALL','SMALL'],
+
+  ['SMALL','BIG','BIG','SMALL','BIG','SMALL'],
+
+  ['BIG','SMALL','SMALL','BIG','BIG','SMALL'],
+
+  ['SMALL','SMALL','BIG','BIG','SMALL','BIG'],
+
+  ['BIG','SMALL','BIG','BIG','SMALL','SMALL'],
+
+  ['SMALL','BIG','SMALL','SMALL','BIG','BIG'],
+
+  ['BIG','BIG','BIG','SMALL','BIG','SMALL'],
+
+  ['SMALL','SMALL','SMALL','BIG','SMALL','BIG'],
+
+  ['BIG','SMALL','BIG','SMALL','SMALL','BIG'],
+
+  ['SMALL','BIG','SMALL','BIG','BIG','SMALL'],
+
+  ['BIG','BIG','SMALL','SMALL','BIG','SMALL'],
+
+  ['SMALL','SMALL','BIG','BIG','SMALL','SMALL'],
+
+  ['BIG','SMALL','SMALL','SMALL','BIG','BIG'],
+
+  ['SMALL','BIG','BIG','BIG','SMALL','SMALL'],
+
+  ['BIG','BIG','SMALL','BIG','BIG','SMALL']
+
+];
+
+
+/* =====================================================
+   NUMBER POOLS
+===================================================== */
+
+const NUMBER_POOL = {
+
+  BIG:[
+    [5,8],
+    [6,8],
+    [7,9],
+    [6,7],
+    [8,9],
+    [5,7],
+    [6,9]
+  ],
+
+  SMALL:[
+    [0,3],
+    [1,3],
+    [1,4],
+    [2,4],
+    [0,2],
+    [2,5],
+    [1,5]
+  ]
+
+};
+
+
+/* =====================================================
+   RANDOM PATTERN ENGINE
+===================================================== */
+
+let currentPattern = [];
+
+let currentPatternIndex = 0;
+
+let lastPatternIndex = -1;
+
+
+function selectRandomPattern(){
+
+  let newIndex;
+
+  do{
+
+    newIndex =
+      Math.floor(
+        Math.random() *
+        PATTERNS.length
+      );
+
+  }while(
+    PATTERNS.length > 1 &&
+    newIndex === lastPatternIndex
+  );
+
+
+  lastPatternIndex =
+    newIndex;
+
+  currentPattern =
+    PATTERNS[newIndex].slice();
+
+  currentPatternIndex = 0;
+
+}
+
+
+function getRandomNumber(signalType){
+
+  const pool =
+    NUMBER_POOL[signalType];
+
+  return pool[
+    Math.floor(
+      Math.random() * pool.length
+    )
+  ];
+
+}
+
+
+function getNextSignal(){
+
+  if(
+    !currentPattern.length ||
+    currentPatternIndex >=
+    currentPattern.length
+  ){
+
+    selectRandomPattern();
+
+  }
+
+
+  const signalType =
+    currentPattern[
+      currentPatternIndex++
+    ];
+
+
+  return {
+
+    s:signalType,
+
+    n:getRandomNumber(
+      signalType
+    )
+
+  };
+
+}
+
+
+selectRandomPattern();
+
+
+/* =====================================================
+   SIGNAL ENGINE
+===================================================== */
+
+let rafId = null;
+let lastSecond = -1;
+let lastPeriod = -1;
+let overlayTimer = null;
+
+
+function getPeriod(){
+
+  const now = new Date();
+
+  const y =
+    now.getUTCFullYear();
+
+  const m =
+    String(
+      now.getUTCMonth()+1
+    ).padStart(2,'0');
+
+  const d =
+    String(
+      now.getUTCDate()
+    ).padStart(2,'0');
+
+
+  const totalSec =
+    (now.getUTCHours()*3600) +
+    (now.getUTCMinutes()*60) +
+    now.getUTCSeconds();
+
+
+  const idx =
+    Math.floor(
+      totalSec / 30
+    ) + 1;
+
+
+  return {
+
+    id:
+      y +
+      m +
+      d +
+      String(idx)
+        .padStart(5,'0'),
+
+    idx
+
+  };
+
+}
+
+
+/* =====================================================
+   TICK
+===================================================== */
+
+function tick(){
+
+  const now =
+    new Date();
+
+  const curSec =
+    now.getUTCSeconds();
+
+  const left =
+    30 -
+    (curSec % 30);
+
+
+  if(curSec !== lastSecond){
+
+    lastSecond =
+      curSec;
+
+
+    document.getElementById(
+      'timer-val'
+    ).textContent =
+      left + 's';
+
+
+    const {
+      id,
+      idx
+    } = getPeriod();
+
+
+    document.getElementById(
+      'period-val'
+    ).textContent =
+      '...' +
+      id.slice(-6);
+
+
+    if(idx !== lastPeriod){
+
+      lastPeriod =
+        idx;
+
+
+      const sig =
+        getNextSignal();
+
+
+      const sv =
+        document.getElementById(
+          'signal-val'
+        );
+
+      const ball1 =
+        document.getElementById(
+          'ball-1'
+        );
+
+      const ball2 =
+        document.getElementById(
+          'ball-2'
+        );
+
+
+      sv.textContent =
+        sig.s;
+
+      sv.className =
+        sig.s === 'BIG'
+        ? 'big-val'
+        : 'small-val';
+
+
+      ball1.textContent =
+        sig.n[0];
+
+      ball2.textContent =
+        sig.n[1];
+
+
+      ball1.className =
+        'number-ball ' +
+        (
+          sig.s === 'BIG'
+          ? 'big'
+          : 'small'
+        );
+
+
+      ball2.className =
+        'number-ball ' +
+        (
+          sig.s === 'BIG'
+          ? 'big'
+          : 'small'
+        );
+
+
+      /* RESULT */
+
+      if(overlayTimer)
+        clearTimeout(
+          overlayTimer
+        );
+
+
+      elOverlay.textContent =
+        sig.s === 'BIG'
+        ? '📈 BIG'
+        : '📉 SMALL';
+
+
+      elOverlay.style.color =
+        sig.s === 'BIG'
+        ? '#0bffa5'
+        : '#ff2e2e';
+
+
+      elOverlay.style.display =
+        'block';
+
+      elOverlay.style.opacity =
+        '1';
+
+
+      overlayTimer =
+        setTimeout(function(){
+
+          elOverlay.style.opacity =
+            '0';
+
+
+          setTimeout(function(){
+
+            elOverlay.style.display =
+              'none';
+
+            elOverlay.style.opacity =
+              '1';
+
+          },300);
+
+        },1800);
+
+    }
+
+  }
+
+
+  rafId =
+    requestAnimationFrame(tick);
+
+}
+
+
+/* =====================================================
+   START SIGNAL
+===================================================== */
+
+function startSignal(){
+
+  if(rafId)
+    cancelAnimationFrame(
+      rafId
+    );
+
+  lastSecond = -1;
+  lastPeriod = -1;
+
+  selectRandomPattern();
+
+  tick();
+
+}
+
+
+/* =====================================================
+   DRAG ENGINE
+===================================================== */
+
+function pinElement(el){
+
+  if(
+    el.classList.contains(
+      'positioned'
+    )
+  )
+    return;
+
+
+  const r =
+    el.getBoundingClientRect();
+
+
+  el.classList.add(
+    'positioned'
+  );
+
+
+  el.style.left =
+    r.left + 'px';
+
+  el.style.top =
+    r.top + 'px';
+
+}
+
+
+function makeDraggable(el,onTap){
+
+  let startX = 0;
+  let startY = 0;
+
+  let origL = 0;
+  let origT = 0;
+
+  let active = false;
+  let hasMoved = false;
+
+
+  function pointerDown(e){
+
+    const tag =
+      e.target.tagName;
+
+
+    if(
+      tag === 'INPUT' ||
+      tag === 'BUTTON' ||
+      tag === 'A'
+    )
+      return;
+
+
+    pinElement(el);
+
+
+    const pt =
+      e.touches
+      ? e.touches[0]
+      : e;
+
+
+    startX =
+      pt.clientX;
+
+    startY =
+      pt.clientY;
+
+
+    origL =
+      parseFloat(
+        el.style.left
+      ) || 0;
+
+    origT =
+      parseFloat(
+        el.style.top
+      ) || 0;
+
+
+    active = true;
+    hasMoved = false;
+
+
+    if(e.cancelable)
+      e.preventDefault();
+
+  }
+
+
+  function pointerMove(e){
+
+    if(!active)
+      return;
+
+
+    const pt =
+      e.touches
+      ? e.touches[0]
+      : e;
+
+
+    const dx =
+      pt.clientX - startX;
+
+    const dy =
+      pt.clientY - startY;
+
+
+    if(
+      Math.abs(dx) > 5 ||
+      Math.abs(dy) > 5
+    )
+      hasMoved = true;
+
+
+    if(hasMoved){
+
+      let nL =
+        origL + dx;
+
+      let nT =
+        origT + dy;
+
+
+      nL =
+        Math.max(
+          0,
+          Math.min(
+            nL,
+            window.innerWidth -
+            el.offsetWidth
+          )
+        );
+
+
+      nT =
+        Math.max(
+          0,
+          Math.min(
+            nT,
+            window.innerHeight -
+            el.offsetHeight
+          )
+        );
+
+
+      el.style.left =
+        nL + 'px';
+
+      el.style.top =
+        nT + 'px';
+
+    }
+
+
+    if(e.cancelable)
+      e.preventDefault();
+
+  }
+
+
+  function pointerUp(){
+
+    if(!active)
+      return;
+
+
+    active = false;
+
+
+    if(
+      !hasMoved &&
+      typeof onTap ===
+      'function'
+    ){
+
+      onTap();
+
+    }
+
+  }
+
+
+  el.addEventListener(
+    'mousedown',
+    pointerDown,
+    {passive:false}
+  );
+
+  el.addEventListener(
+    'touchstart',
+    pointerDown,
+    {passive:false}
+  );
+
+  window.addEventListener(
+    'mousemove',
+    pointerMove,
+    {passive:false}
+  );
+
+  window.addEventListener(
+    'touchmove',
+    pointerMove,
+    {passive:false}
+  );
+
+  window.addEventListener(
+    'mouseup',
+    pointerUp
+  );
+
+  window.addEventListener(
+    'touchend',
+    pointerUp
+  );
+
+  window.addEventListener(
+    'touchcancel',
+    pointerUp
+  );
+
+}
+
+
+/* =====================================================
+   HIDE / SHOW
+===================================================== */
+
+function hideCard(){
+
+  pinElement(elCard);
+
+  const r =
+    elCard.getBoundingClientRect();
+
+
+  elCard.style.display =
+    'none';
+
+
+  const fabL =
+    Math.min(
+      Math.max(r.left,0),
+      window.innerWidth - 70
+    );
+
+
+  const fabT =
+    Math.min(
+      Math.max(r.top,0),
+      window.innerHeight - 70
+    );
+
+
+  elFab.style.left =
+    fabL + 'px';
+
+  elFab.style.top =
+    fabT + 'px';
+
+  elFab.style.display =
+    'block';
+
+}
+
+
+function showCard(){
+
+  elFab.style.display =
+    'none';
+
+  elCard.style.display =
+    'flex';
+
+}
+
+
+/* =====================================================
+   INIT
+===================================================== */
+
+window.onload =
+function(){
+
+  makeDraggable(
+    elLogin
+  );
+
+  makeDraggable(
+    elCard
+  );
+
+  makeDraggable(
+    elFab,
+    showCard
+  );
+
+
+  document.getElementById(
+    'pass-field'
+  ).focus();
+
+
+  video.play().catch(
+    function(){}
+  );
+
+};
+
+</script>
+
+</body>
+</html>
